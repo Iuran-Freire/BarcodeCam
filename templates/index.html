@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Leitor 1D (S/N + MAC)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <img src="{{url_for('static', filename='img/inventus-logo-black-2.1.png') }}" alt="inventus-logo-black-2" class="logo">
+      <h1>Leitor (S/N + MAC)</h1>
+      <p class="muted">Flask • OpenCV • pyzbar • SQLite</p>
+    </header>
+
+    <main class="grid-2col">
+      <!-- COLUNA ESQUERDA: Câmera + Ações -->
+      <div class="left-col">
+        <section class="card video-card">
+          <h3>Câmera</h3>
+          <img id="video" src="/video" alt="stream da câmera" />
+          <p id="status" class="muted">Status: —</p>
+        </section>
+
+        <section class="card">
+          <h3>Ações</h3>
+          <div class="btn-row">
+            <button id="btn-clear-current" class="btn">Limpar leitura atual</button>
+            <button id="btn-delete-last" class="btn btn-danger">Apagar último</button>
+            <button id="btn-delete-all" class="btn btn-danger-outline">Apagar todos</button>
+            <button id="btn-export" class="btn">Exportar Excel</button>
+            <button id="btn-shutdown" class="btn btn-warning">Encerrar</button>
+          </div>
+          <p id="action-msg" class="muted"></p>
+        </section>
+
+      </div>
+
+      <!-- COLUNA DIREITA: Leitura + Registros -->
+      <div class="right-col">
+        <section class="card small-card">
+          <h3>Leitura atual</h3>
+          <div class="kv">
+            <div><span class="k">S/N:</span> <span class="v" id="sn">—</span></div>
+            <div><span class="k">MAC:</span> <span class="v" id="mac">—</span></div>
+          </div>
+        </section>
+
+        <section class="card wide-card">
+          <h3>Últimos Registros</h3>
+          <table id="last-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>S/N</th>
+                <th>MAC</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
